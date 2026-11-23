@@ -37,8 +37,8 @@ automa = macchina che riconosce stringhe
 > 
 > dove:
 > - $Q = \{ q_0, q_1, \ldots, q_m \}$ è un insieme finito%% link %% di **stati**,
-> - $\delta \colon Q \times \Sigma \to Q$ è una [funzione](Funzioni.md#^definizione-funzione) detta **funzione di transizione fra stati**,
 > - $\Sigma = \{ a_0, a_1, \ldots, a_n \}$ è un [alfabeto](Teoria%20dei%20linguaggi%20formali.md#^definizione-alfabeto),
+> - $\delta \colon Q \times \Sigma \to Q$ è una [funzione](Funzioni.md#^definizione-funzione) detta **funzione di transizione fra stati**,
 > - $q_0 \in Q$ è uno stato detto **stato iniziale** e
 > - $F \subseteq Q$ è un [insieme](Teoria%20degli%20insiemi.md#^definizione-insieme) di stati detti **stati finali**.
 ^definizione-automa-a-stati-finiti-deterministico-dfa
@@ -52,23 +52,23 @@ automa = macchina che riconosce stringhe
 > - gli [stati finali](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) $F \subseteq Q$ hanno un doppio contorno.
 > 
 > Per esempio, un [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) $\mathcal{D} = \langle Q, \Sigma, \delta, q_0, F \rangle$ definito come:
-> - $\Sigma = \{ \text{a}, \text{b} \}$,
 > - $Q = \{ q_0, q_1, q_2 \}$,
+> - $\Sigma = \{ \text{a}, \text{b} \}$,
 > - $\delta(q_0, \text{a}) = q_1,\ \delta(q_0, \text{b}) = q_2,\ \delta(q_2, \text{a}) = q_2,\ \ldots$
 > - $F = \{ q_1 \}$
 > 
 > sarà rappresentato così:
 > 
 > ![notazione-rappresentazione-di-un-dfa](notazione-rappresentazione-di-un-dfa.svg)
-^rappresentazione-grafica-di-un-automa
+^rappresentazione-grafica-di-un-dfa
 
 > [!esempio]- Esempio: numero dispari di $\color{#7F7FFF} \text{a}$
 > 
 > Proviamo a definire un [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) che riconosce solo le [stringhe](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) di $\text{a}$ di [lunghezza](Teoria%20dei%20linguaggi%20formali.md#^definizione-lunghezza-di-una-stringa) dispari.
 > 
 > Questo [automa](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) $\mathcal{D} = \langle Q, \Sigma, \delta, q_0, F \rangle$ sarà così definito:
-> - $\Sigma = \{ \text{a} \}$ perché ci servono solo [stringhe](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) contenenti il [simbolo](Teoria%20dei%20linguaggi%20formali.md#^definizione-simbolo) $\text{a}$;
 > - $Q = \{ q_0, q_1 \}$ perché servono solo due stati, uno per quando la [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) sarà di [lunghezza](Teoria%20dei%20linguaggi%20formali.md#^definizione-lunghezza-di-una-stringa) pari e uno per quando sarà di [lunghezza](Teoria%20dei%20linguaggi%20formali.md#^definizione-lunghezza-di-una-stringa) dispari;
+> - $\Sigma = \{ \text{a} \}$ perché ci servono solo [stringhe](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) contenenti il [simbolo](Teoria%20dei%20linguaggi%20formali.md#^definizione-simbolo) $\text{a}$;
 > - $\delta \colon Q \times \Sigma \to Q$ così definita:
 > 	- $\delta(q_0, \text{a}) = q_1$ perché quando la [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) sarà di [lunghezza](Teoria%20dei%20linguaggi%20formali.md#^definizione-lunghezza-di-una-stringa) pari ($q_0$) e riceve un $\text{a}$ in input diventa dispari ($q_1$) e, viceversa,
 > 	- $\delta(q_1, \text{a}) = q_0$ perché quando la [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) sarà di [lunghezza](Teoria%20dei%20linguaggi%20formali.md#^definizione-lunghezza-di-una-stringa) dispari ($q_1$) e riceve un $\text{a}$ in input diventa pari ($q_0$);
@@ -175,7 +175,7 @@ Banalmente, un [linguaggio riconosciuto](Teoria%20degli%20automi.md#^definizione
 > $$
 ^definizione-linguaggio-regolare-riconosciuto-da-un-dfa
 
-> [!notazione]+ Notazione: tabella di transizione
+> [!notazione]+ Notazione: tabella di transizione di un DFA
 > 
 > Un [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) $\mathcal{D} = \langle Q, \Sigma, \delta, q_0, F \rangle$ si può rappresentare in forma tabellare attraverso la sua **tabella di transizione**, in cui:
 > - ogni riga corrisponde a uno [stato](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) del [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa),
@@ -185,12 +185,12 @@ Banalmente, un [linguaggio riconosciuto](Teoria%20degli%20automi.md#^definizione
 > - la cella corrispondente alla riga $q_i$ e alla colonna $a_j$ contiene il valore di $\delta(q_i, a_j)$.
 > 
 > Per esempio, un [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) $\mathcal{D} = \langle Q, \Sigma, \delta, q_0, F \rangle$ definito come:
-> - $\Sigma = \{ \text{a}, \text{b} \}$,
 > - $Q = \{ q_0, q_1, q_2 \}$,
+> - $\Sigma = \{ \text{a}, \text{b} \}$,
 > - $\delta(q_0, \text{a}) = q_1,\ \delta(q_0, \text{b}) = q_2,\ \delta(q_2, \text{a}) = q_2,\ \ldots$
 > - $F = \{ q_1 \}$
 > 
-> e la sua [rappresentazione grafica](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-automa) è
+> e la sua [rappresentazione grafica](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-dfa) è
 > 
 > ![notazione-rappresentazione-di-un-dfa](notazione-rappresentazione-di-un-dfa.svg)
 > 
@@ -201,7 +201,7 @@ Banalmente, un [linguaggio riconosciuto](Teoria%20degli%20automi.md#^definizione
 > | $\to q_0$ | $q_1$        | $q_2$        |
 > | $q_1$     | $q_0$        | $q_1$        |
 > | $*q_2$    | $q_2$        | $q_0$        |
-^notazione-tabella-di-transizione
+^notazione-tabella-di-transizione-di-un-dfa
 
 > [!esempio]- Esempio: stringhe contenenti almeno un $\color{#7F7FFF} \text{abb}$
 > 
@@ -215,7 +215,7 @@ Banalmente, un [linguaggio riconosciuto](Teoria%20degli%20automi.md#^definizione
 > 
 > In particolare, una volta raggiunto lo stato $q_3$ il [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) ha riconosciuto almeno un $\text{abb}$ e, a prescindere dai prossimi [simboli](Teoria%20dei%20linguaggi%20formali.md#^definizione-simbolo) che riconoscerà, la [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) sarà sempre accettata. Questo [stato](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) lo chiameremo [_stato pozzo_](Teoria%20degli%20automi.md#^definizione-stato-pozzo).
 > 
-> La sua [rappresentazione grafica](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-automa) sarà la seguente:
+> La sua [rappresentazione grafica](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-dfa) sarà la seguente:
 > 
 > ![esempio-stringhe-contenenti-almeno-un-abb](esempio-stringhe-contenenti-almeno-un-abb.svg)
 
@@ -240,7 +240,7 @@ Banalmente, un [linguaggio riconosciuto](Teoria%20degli%20automi.md#^definizione
 > 
 > In particolare, una volta raggiunto lo stato $q_3$ il [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) non ha più speranze di riconoscere la [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) perché ha trovato almeno una $\text{a}$ **non** seguita da $\text{bb}$. Anche questo [stato](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) è uno [_stato pozzo_](Teoria%20degli%20automi.md#^definizione-stato-pozzo).
 > 
-> La sua [rappresentazione grafica](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-automa) sarà la seguente:
+> La sua [rappresentazione grafica](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-dfa) sarà la seguente:
 > 
 > ![esempio-stringhe-in-cui-ogni-a-e-seguita-da-bb](esempio-stringhe-in-cui-ogni-a-e-seguita-da-bb.svg)
 ^esempio-stringhe-in-cui-ogni-a-e-seguita-da-bb
@@ -274,8 +274,8 @@ Nonostante questa differenza, [DFA](Teoria%20degli%20automi.md#^definizione-auto
 > $$
 > 
 > dove:
-> - $\Sigma = \{ a_0, a_1, \ldots, a_n \}$ è un [alfabeto](Teoria%20dei%20linguaggi%20formali.md#^definizione-alfabeto),
 > - $Q = \{ q_0, q_1, \ldots, q_m \}$ è un insieme finito%% link %% di **stati**,
+> - $\Sigma = \{ a_0, a_1, \ldots, a_n \}$ è un [alfabeto](Teoria%20dei%20linguaggi%20formali.md#^definizione-alfabeto),
 > - $\delta \colon S \times \Sigma \to \mathcal{P}(Q)$ è una [funzione](Funzioni.md#^definizione-funzione) detta **funzione di transizione fra stati** (in cui $\mathcal{P}(Q)$ è l'[insieme delle parti](Teoria%20degli%20insiemi.md#^definizione-insieme-delle-parti) di $Q$),
 > - $q_0 \in Q$ è uno stato detto **stato iniziale** e
 > - $F \subseteq Q$ è un [insieme](Teoria%20degli%20insiemi.md#^definizione-insieme) di stati detti **stati finali**.
@@ -295,7 +295,7 @@ In particolare, se $\delta(q,a)$ è un [singoletto](Teoria%20degli%20insiemi.md#
 > 
 > Possiamo notare come l'[NFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) sia più semplice rispetto al [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa), avendo meno transizioni. Quando l'[NFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) è in $q_0$ e legge una $\text{a}$ può scegliere se rimanere in $q_0$ o transire in $q_1$: per ogni [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) letta ci sono quindi diversi percorsi alternativi che possiamo percorrere in un [NFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa), ma ci basta che ne esista almeno uno che ci permette di [riconoscere](Teoria%20degli%20automi.md#^definizione-linguaggio-riconosciuto-da-un-dfa) le [stringhe](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) volute. In questo caso esiste un percorso che ci permette di [riconoscere](Teoria%20degli%20automi.md#^definizione-linguaggio-riconosciuto-da-un-dfa) le [stringhe](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) $w \in \{ \text{a},\text{b} \}^*$ che terminano in $\text{abb}$, ovvero $w = v\text{abb}$ con $v$ [prefisso](Teoria%20dei%20linguaggi%20formali.md#^definizione-prefisso-di-una-stringa) di $w$: questo percorso è dato dalla permanenza nello [stato](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) $q_0$ durante la lettura del [prefisso](Teoria%20dei%20linguaggi%20formali.md#^definizione-prefisso-di-una-stringa) $v$, poi si passa a $q_1$ leggendo $\text{a}$, poi a $q_2$ leggendo $\text{b}$ e si arriva allo [stato finale](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) $q_3$ leggendo l'ultima $\text{b}$.
 > 
-> La [tabella di transizione](Teoria%20degli%20automi.md#^notazione-tabella-di-transizione) di questo [NFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) è data da
+> La [tabella di transizione](Teoria%20degli%20automi.md#^notazione-tabella-di-transizione-di-un-dfa) di questo [NFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) è data da
 > 
 > | **Stato** | $\mathbf{a}$     | $\mathbf{b}$ |
 > | --------- | ---------------- | ------------ |
@@ -307,7 +307,7 @@ In particolare, se $\delta(q,a)$ è un [singoletto](Teoria%20degli%20insiemi.md#
 
 > [!esempio]- Esempio: stringhe in cui ogni $\color{#7F7FFF} \text{a}$ è seguita da $\color{#7F7FFF} \text{bb}$ con un NFA
 > 
-> Riprendiamo l'[esempio del DFA che riconosce le stringhe in cui ogni $\text{a}$ è seguita da $\text{bb}$](Teoria%20degli%20automi.md#^esempio-stringhe-in-cui-ogni-a-e-seguita-da-bb), la cui [rappresentazione grafica](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-automa) è la seguente:
+> Riprendiamo l'[esempio del DFA che riconosce le stringhe in cui ogni $\text{a}$ è seguita da $\text{bb}$](Teoria%20degli%20automi.md#^esempio-stringhe-in-cui-ogni-a-e-seguita-da-bb), la cui [rappresentazione grafica](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-dfa) è la seguente:
 > 
 > ![esempio-stringhe-in-cui-ogni-a-e-seguita-da-bb](esempio-stringhe-in-cui-ogni-a-e-seguita-da-bb.svg)
 > 
@@ -317,7 +317,7 @@ In particolare, se $\delta(q,a)$ è un [singoletto](Teoria%20degli%20insiemi.md#
 > 
 > Possiamo notare come l'[NFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) ha uno [stato](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) in meno rispetto al [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) e anche meno [transizioni](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa), risultando anche in questo caso più semplice.
 > 
-> La sua [tabella di transizione](Teoria%20degli%20automi.md#^notazione-tabella-di-transizione) è la seguente:
+> La sua [tabella di transizione](Teoria%20degli%20automi.md#^notazione-tabella-di-transizione-di-un-dfa) è la seguente:
 > 
 > | **Stato** | $\mathbf{a}$ | $\mathbf{b}$ |
 > | --------- | ------------ | ------------ |
@@ -470,7 +470,7 @@ Adattiamo le definizioni di [_funzione di transizione estesa_](Teoria%20degli%20
 > 
 > ![esempio-stringhe-che-terminano-con-abb-con-un-nfa-2](esempio-stringhe-che-terminano-con-abb-con-un-nfa-2.svg)
 > 
-> Questo [NFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) $\mathcal N = \langle Q_{\mathcal N}, \Sigma, \delta_{\mathcal N}, q_0, F_{\mathcal N} \rangle$ ha [alfabeto](Teoria%20dei%20linguaggi%20formali.md#^definizione-alfabeto) $\Sigma = \{a,b\}$, [stati](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) $Q_{\mathcal N} = \{q_0,q_1,q_2,q_3\}$, [stato iniziale](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) $q_0$ e [stati finali](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) $F_{\mathcal N} = \{q_3\}$. Applichiamo l'[algoritmo di conversione di un NFA in un DFA tramite costruzione per sottoinsiemi](Teoria%20degli%20automi.md#^algoritmo-di-conversione-di-un-nfa-in-un-dfa-tramite-costruzione-per-sottoinsiemi) per ottenere il [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) $\mathcal D = \langle Q_{\mathcal D}, \Sigma, \delta_{\mathcal D}, \{q_0\}, F_{\mathcal D} \rangle$ equivalente.
+> Questo [NFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) $\mathcal N = \langle Q_{\mathcal N}, \Sigma, \delta_{\mathcal N}, q_0, F_{\mathcal N} \rangle$ ha [stati](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) $Q_{\mathcal N} = \{q_0,q_1,q_2,q_3\}$, [alfabeto](Teoria%20dei%20linguaggi%20formali.md#^definizione-alfabeto) $\Sigma = \{a,b\}$, [stato iniziale](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) $q_0$ e [stati finali](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) $F_{\mathcal N} = \{q_3\}$. Applichiamo l'[algoritmo di conversione di un NFA in un DFA tramite costruzione per sottoinsiemi](Teoria%20degli%20automi.md#^algoritmo-di-conversione-di-un-nfa-in-un-dfa-tramite-costruzione-per-sottoinsiemi) per ottenere il [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) $\mathcal D = \langle Q_{\mathcal D}, \Sigma, \delta_{\mathcal D}, \{q_0\}, F_{\mathcal D} \rangle$ equivalente.
 > 
 > **Passo 1**: calcoliamo lo [stato iniziale del DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) che è $\{q_0\}$, che rappresenta l'unica posizione in cui l'[NFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) può trovarsi prima di leggere qualsiasi [simbolo](Teoria%20dei%20linguaggi%20formali.md#^definizione-simbolo).
 > 
@@ -539,7 +539,7 @@ Adattiamo le definizioni di [_funzione di transizione estesa_](Teoria%20degli%20
 > | $\boldsymbol{\{q_0,q_2\}}$ | $\{q_0,q_1\}$ | $\{q_0,q_3\}$ |
 > | $\boldsymbol{\{q_0,q_3\}}$ | $\{q_0,q_1\}$ | $\{q_0\}$     |
 > 
-> Questa è la [tabella di transizione](Teoria%20degli%20automi.md#^notazione-tabella-di-transizione) del nostro nuovo [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa).
+> Questa è la [tabella di transizione](Teoria%20degli%20automi.md#^notazione-tabella-di-transizione-di-un-dfa) del nostro nuovo [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa).
 > 
 > **Passo 3**: individuazione degli [stati finali](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa). Uno [stato](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) del [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) è [finale](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) se contiene almeno uno [stato finale](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa) dell'[NFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-nfa). Poiché $F_{\mathcal N}=\{q_3\}$, l'unico insieme raggiungibile che contiene $q_3$ è $\{q_0,q_3\}$. Pertanto:
 > 
@@ -547,7 +547,7 @@ Adattiamo le definizioni di [_funzione di transizione estesa_](Teoria%20degli%20
 > F_{\mathcal D} = \{\{q_0,q_3\}\}
 > $$
 > 
-> Questa è la [tabella di transizione](Teoria%20degli%20automi.md#^notazione-tabella-di-transizione) finale del nostro nuovo [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) $\mathcal D = \langle Q_{\mathcal D},\Sigma,\delta_{\mathcal D},\{q_0\},F_{\mathcal D} \rangle$ è la seguente:
+> Questa è la [tabella di transizione](Teoria%20degli%20automi.md#^notazione-tabella-di-transizione-di-un-dfa) finale del nostro nuovo [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) $\mathcal D = \langle Q_{\mathcal D},\Sigma,\delta_{\mathcal D},\{q_0\},F_{\mathcal D} \rangle$ è la seguente:
 > 
 > |                             | $\mathbf{a}$  | $\mathbf{b}$  |
 > | --------------------------- | ------------- | ------------- |
@@ -556,7 +556,7 @@ Adattiamo le definizioni di [_funzione di transizione estesa_](Teoria%20degli%20
 > | $\boldsymbol{\{q_0,q_2\}}$  | $\{q_0,q_1\}$ | $\{q_0,q_3\}$ |
 > | $\boldsymbol{*\{q_0,q_3\}}$ | $\{q_0,q_1\}$ | $\{q_0\}$     |
 > 
-> La sua [rappresentazione grafica](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-automa) è la seguente:
+> La sua [rappresentazione grafica](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-dfa) è la seguente:
 > 
 > ![esempio-dell-algoritmo-di-conversione-di-un-nfa-in-un-dfa](esempio-dell-algoritmo-di-conversione-di-un-nfa-in-un-dfa.svg)
 > 
@@ -567,7 +567,7 @@ Adattiamo le definizioni di [_funzione di transizione estesa_](Teoria%20degli%20
 
 > [!esercizio]+ Esercizio 1 sull'algoritmo di conversione
 > 
-> Prendi l'[NFA che riconosce le stringhe in cui ogni $\text{a}$ è seguita da $\text{bb}$](Teoria%20degli%20automi.md#^esempio-stringhe-in-cui-ogni-a-e-seguita-da-bb-con-un-nfa) la cui [rappresentazione grafica](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-automa) è
+> Prendi l'[NFA che riconosce le stringhe in cui ogni $\text{a}$ è seguita da $\text{bb}$](Teoria%20degli%20automi.md#^esempio-stringhe-in-cui-ogni-a-e-seguita-da-bb-con-un-nfa) la cui [rappresentazione grafica](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-dfa) è
 > 
 > ![esempio-stringhe-in-cui-ogni-a-e-seguita-da-bb-con-un-nfa](esempio-stringhe-in-cui-ogni-a-e-seguita-da-bb-con-un-nfa.svg)
 > 
@@ -681,8 +681,8 @@ Ecco che quindi introduciamo gli [_$\varepsilon$-NFA_](Teoria%20degli%20automi.m
 > $$
 > 
 > dove:
-> - $\Sigma = \{ a_0, a_1, \ldots, a_n \}$ è un [alfabeto](Teoria%20dei%20linguaggi%20formali.md#^definizione-alfabeto),
 > - $Q = \{ q_0, q_1, \ldots, q_m \}$ è un insieme finito%% link %% di **stati**,
+> - $\Sigma = \{ a_0, a_1, \ldots, a_n \}$ è un [alfabeto](Teoria%20dei%20linguaggi%20formali.md#^definizione-alfabeto),
 > - $\delta \colon S \times (\Sigma \cup \{ \varepsilon \}) \to \mathcal{P}(Q)$ è una [funzione](Funzioni.md#^definizione-funzione) detta **funzione di transizione fra stati** (in cui $\mathcal{P}(Q)$ è l'[insieme delle parti](Teoria%20degli%20insiemi.md#^definizione-insieme-delle-parti) di $Q$),
 > - $q_0 \in Q$ è uno stato detto **stato iniziale** e
 > - $F \subseteq Q$ è un [insieme](Teoria%20degli%20insiemi.md#^definizione-insieme) di stati detti **stati finali**.
@@ -692,7 +692,7 @@ Ma a cosa potrebbero servirci queste [$\varepsilon$-transizioni](Teoria%20degli%
 
 > [!esempio]- Esempio: $\color{#7F7FFF} \varepsilon$-NFA che riconosce numeri interi
 > 
-> Vediamo un caso in cui potrebbe tornarci utile un [$\varepsilon$-NFA](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-automa): i numeri interi $\mathbb{Z}$%% link %%, in cui ogni numero%% link %% ha un segno davanti ($+$ o $-$) e, per comodità, facciamo queste due semplificazioni:
+> Vediamo un caso in cui potrebbe tornarci utile un [$\varepsilon$-NFA](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-dfa): i numeri interi $\mathbb{Z}$%% link %%, in cui ogni numero%% link %% ha un segno davanti ($+$ o $-$) e, per comodità, facciamo queste due semplificazioni:
 > 1. Anche se dal punto di vista matematico stiamo commettendo un'eresia%% link all'unicità dello $0$ %%, facciamo finta che anche lo $0$ possa avere segno, ergo accetteremo sia $+0$ che $-0$.
 > 2. Accetteremo anche numeri che avranno lo $0$ come prima cifra (es. $-042$ sarà accettato).
 > 
@@ -1016,7 +1016,7 @@ Ora invece vediamo come da un [$\varepsilon$-NFA](Teoria%20degli%20automi.md#^de
 > | $\boldsymbol{\{ q_3 \}}$          | $\emptyset$        | $\emptyset$      | $\emptyset$                 |
 > | $\boldsymbol{\emptyset}$          | $\emptyset$        | $\emptyset$      | $\emptyset$                 |
 > 
-> Questa è la [tabella di transizione](Teoria%20degli%20automi.md#^notazione-tabella-di-transizione) del nostro nuovo [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa).
+> Questa è la [tabella di transizione](Teoria%20degli%20automi.md#^notazione-tabella-di-transizione-di-un-dfa) del nostro nuovo [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa).
 > 
 > **Passo 3**: individuazione degli [stati finali](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa). Uno [stato](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) del [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) è [finale](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) se contiene almeno uno [stato finale](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-con-e-transizioni-enfa) dell'[$\varepsilon$-NFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-non-deterministico-con-e-transizioni-enfa). Poiché $F_{\mathcal E}=\{q_2,q_3\}$, abbiamo che
 > 
@@ -1024,7 +1024,7 @@ Ora invece vediamo come da un [$\varepsilon$-NFA](Teoria%20degli%20automi.md#^de
 > F_{\mathcal D} = \{\{q_2\},\{ q_3 \}\}
 > $$
 > 
-> Questa è la [tabella di transizione](Teoria%20degli%20automi.md#^notazione-tabella-di-transizione) finale del nostro nuovo [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) $\mathcal D = \langle Q_{\mathcal D},\Sigma,\delta_{\mathcal D},\{q_0,q_1\},F_{\mathcal D} \rangle$ è la seguente:
+> Questa è la [tabella di transizione](Teoria%20degli%20automi.md#^notazione-tabella-di-transizione-di-un-dfa) finale del nostro nuovo [DFA](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa) $\mathcal D = \langle Q_{\mathcal D},\Sigma,\delta_{\mathcal D},\{q_0,q_1\},F_{\mathcal D} \rangle$ è la seguente:
 > 
 > |                                   | $\boldsymbol{+,-}$ | $\boldsymbol{0}$ | $\boldsymbol{1,2,\ldots,9}$ |
 > | --------------------------------- | ------------------ | ---------------- | --------------------------- |
@@ -1034,7 +1034,7 @@ Ora invece vediamo come da un [$\varepsilon$-NFA](Teoria%20degli%20automi.md#^de
 > | $*\boldsymbol{\{ q_3 \}}$         | $\emptyset$        | $\emptyset$      | $\emptyset$                 |
 > | $\boldsymbol{\emptyset}$          | $\emptyset$        | $\emptyset$      | $\emptyset$                 |
 > 
-> La sua [rappresentazione grafica](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-automa) è la seguente:
+> La sua [rappresentazione grafica](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-dfa) è la seguente:
 > 
 > ![esempio-dell-algoritmo-di-conversione-di-un-enfa-in-un-dfa](esempio-dell-algoritmo-di-conversione-di-un-enfa-in-un-dfa.svg)
 
@@ -1118,7 +1118,7 @@ Specifichiamo che, per comodità, queste proprietà%% Link %% presentate di segu
 > > \end{cases}
 > > $$
 > > 
-> > Ecco come si potrebbe [rappresentare graficamente](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-automa) $\mathcal{E}$:
+> > Ecco come si potrebbe [rappresentare graficamente](Teoria%20degli%20automi.md#^rappresentazione-grafica-di-un-dfa) $\mathcal{E}$:
 > > 
 > > ![dimostrazione-proprieta-chiusura-dei-linguaggi-regolari-rispetto-all-unione](dimostrazione-proprieta-chiusura-dei-linguaggi-regolari-rispetto-all-unione.svg)
 > > 

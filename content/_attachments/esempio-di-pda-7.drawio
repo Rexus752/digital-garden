@@ -1,0 +1,65 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="Uq2eMjYajh4hSLQGhRA5">
+    <mxGraphModel dx="827" dy="952" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="1" shadow="0">
+      <root>
+        <UserObject label="" animation="{&quot;animation&quot;:{&quot;steps&quot;:[{&quot;hide&quot;:{&quot;cells&quot;:[&quot;GgOdqDPOtSu3dhszm1zw-7&quot;,&quot;GgOdqDPOtSu3dhszm1zw-8&quot;,&quot;GgOdqDPOtSu3dhszm1zw-9&quot;,&quot;GgOdqDPOtSu3dhszm1zw-10&quot;,&quot;GgOdqDPOtSu3dhszm1zw-11&quot;,&quot;GgOdqDPOtSu3dhszm1zw-12&quot;,&quot;GgOdqDPOtSu3dhszm1zw-15&quot;,&quot;GgOdqDPOtSu3dhszm1zw-16&quot;,&quot;GgOdqDPOtSu3dhszm1zw-17&quot;,&quot;GgOdqDPOtSu3dhszm1zw-18&quot;,&quot;GgOdqDPOtSu3dhszm1zw-19&quot;,&quot;GgOdqDPOtSu3dhszm1zw-20&quot;,&quot;GgOdqDPOtSu3dhszm1zw-21&quot;,&quot;GgOdqDPOtSu3dhszm1zw-22&quot;,&quot;GgOdqDPOtSu3dhszm1zw-23&quot;,&quot;GgOdqDPOtSu3dhszm1zw-24&quot;,&quot;GgOdqDPOtSu3dhszm1zw-25&quot;,&quot;GgOdqDPOtSu3dhszm1zw-26&quot;,&quot;GgOdqDPOtSu3dhszm1zw-35&quot;,&quot;GgOdqDPOtSu3dhszm1zw-36&quot;,&quot;GgOdqDPOtSu3dhszm1zw-37&quot;,&quot;GgOdqDPOtSu3dhszm1zw-38&quot;,&quot;GgOdqDPOtSu3dhszm1zw-39&quot;,&quot;GgOdqDPOtSu3dhszm1zw-40&quot;,&quot;GgOdqDPOtSu3dhszm1zw-41&quot;,&quot;GgOdqDPOtSu3dhszm1zw-42&quot;,&quot;GgOdqDPOtSu3dhszm1zw-43&quot;,&quot;GgOdqDPOtSu3dhszm1zw-44&quot;,&quot;GgOdqDPOtSu3dhszm1zw-45&quot;,&quot;GgOdqDPOtSu3dhszm1zw-46&quot;,&quot;GgOdqDPOtSu3dhszm1zw-47&quot;,&quot;GgOdqDPOtSu3dhszm1zw-48&quot;,&quot;GgOdqDPOtSu3dhszm1zw-49&quot;,&quot;GgOdqDPOtSu3dhszm1zw-50&quot;,&quot;GgOdqDPOtSu3dhszm1zw-51&quot;,&quot;GgOdqDPOtSu3dhszm1zw-52&quot;,&quot;GgOdqDPOtSu3dhszm1zw-63&quot;,&quot;GgOdqDPOtSu3dhszm1zw-64&quot;,&quot;GgOdqDPOtSu3dhszm1zw-65&quot;,&quot;GgOdqDPOtSu3dhszm1zw-66&quot;,&quot;GgOdqDPOtSu3dhszm1zw-67&quot;,&quot;GgOdqDPOtSu3dhszm1zw-68&quot;,&quot;GgOdqDPOtSu3dhszm1zw-81&quot;,&quot;GgOdqDPOtSu3dhszm1zw-82&quot;,&quot;GgOdqDPOtSu3dhszm1zw-83&quot;,&quot;GgOdqDPOtSu3dhszm1zw-84&quot;,&quot;GgOdqDPOtSu3dhszm1zw-85&quot;,&quot;GgOdqDPOtSu3dhszm1zw-86&quot;,&quot;GgOdqDPOtSu3dhszm1zw-91&quot;,&quot;GgOdqDPOtSu3dhszm1zw-92&quot;,&quot;GgOdqDPOtSu3dhszm1zw-93&quot;,&quot;GgOdqDPOtSu3dhszm1zw-94&quot;]}},{&quot;wait&quot;:1000},{&quot;show&quot;:{&quot;cells&quot;:[&quot;GgOdqDPOtSu3dhszm1zw-7&quot;,&quot;GgOdqDPOtSu3dhszm1zw-8&quot;,&quot;GgOdqDPOtSu3dhszm1zw-9&quot;,&quot;GgOdqDPOtSu3dhszm1zw-10&quot;,&quot;GgOdqDPOtSu3dhszm1zw-11&quot;,&quot;GgOdqDPOtSu3dhszm1zw-12&quot;,&quot;GgOdqDPOtSu3dhszm1zw-15&quot;,&quot;GgOdqDPOtSu3dhszm1zw-24&quot;,&quot;GgOdqDPOtSu3dhszm1zw-91&quot;]}},{&quot;wait&quot;:1000},{&quot;show&quot;:{&quot;cells&quot;:[&quot;GgOdqDPOtSu3dhszm1zw-16&quot;,&quot;GgOdqDPOtSu3dhszm1zw-17&quot;,&quot;GgOdqDPOtSu3dhszm1zw-18&quot;,&quot;GgOdqDPOtSu3dhszm1zw-19&quot;,&quot;GgOdqDPOtSu3dhszm1zw-20&quot;,&quot;GgOdqDPOtSu3dhszm1zw-21&quot;,&quot;GgOdqDPOtSu3dhszm1zw-22&quot;,&quot;GgOdqDPOtSu3dhszm1zw-23&quot;,&quot;GgOdqDPOtSu3dhszm1zw-25&quot;,&quot;GgOdqDPOtSu3dhszm1zw-26&quot;,&quot;GgOdqDPOtSu3dhszm1zw-92&quot;]}},{&quot;wait&quot;:1000},{&quot;show&quot;:{&quot;cells&quot;:[&quot;GgOdqDPOtSu3dhszm1zw-35&quot;,&quot;GgOdqDPOtSu3dhszm1zw-36&quot;,&quot;GgOdqDPOtSu3dhszm1zw-37&quot;,&quot;GgOdqDPOtSu3dhszm1zw-38&quot;,&quot;GgOdqDPOtSu3dhszm1zw-39&quot;,&quot;GgOdqDPOtSu3dhszm1zw-40&quot;,&quot;GgOdqDPOtSu3dhszm1zw-41&quot;,&quot;GgOdqDPOtSu3dhszm1zw-42&quot;,&quot;GgOdqDPOtSu3dhszm1zw-43&quot;,&quot;GgOdqDPOtSu3dhszm1zw-44&quot;]}},{&quot;wait&quot;:1000},{&quot;show&quot;:{&quot;cells&quot;:[&quot;GgOdqDPOtSu3dhszm1zw-45&quot;,&quot;GgOdqDPOtSu3dhszm1zw-46&quot;,&quot;GgOdqDPOtSu3dhszm1zw-47&quot;,&quot;GgOdqDPOtSu3dhszm1zw-48&quot;,&quot;GgOdqDPOtSu3dhszm1zw-49&quot;,&quot;GgOdqDPOtSu3dhszm1zw-50&quot;,&quot;GgOdqDPOtSu3dhszm1zw-51&quot;,&quot;GgOdqDPOtSu3dhszm1zw-52&quot;,&quot;GgOdqDPOtSu3dhszm1zw-93&quot;]}},{&quot;wait&quot;:1000},{&quot;show&quot;:{&quot;cells&quot;:[&quot;GgOdqDPOtSu3dhszm1zw-63&quot;,&quot;GgOdqDPOtSu3dhszm1zw-64&quot;,&quot;GgOdqDPOtSu3dhszm1zw-65&quot;,&quot;GgOdqDPOtSu3dhszm1zw-66&quot;,&quot;GgOdqDPOtSu3dhszm1zw-67&quot;,&quot;GgOdqDPOtSu3dhszm1zw-68&quot;,&quot;GgOdqDPOtSu3dhszm1zw-94&quot;]}},{&quot;wait&quot;:1000},{&quot;show&quot;:{&quot;cells&quot;:[&quot;GgOdqDPOtSu3dhszm1zw-81&quot;,&quot;GgOdqDPOtSu3dhszm1zw-82&quot;,&quot;GgOdqDPOtSu3dhszm1zw-83&quot;,&quot;GgOdqDPOtSu3dhszm1zw-84&quot;,&quot;GgOdqDPOtSu3dhszm1zw-85&quot;,&quot;GgOdqDPOtSu3dhszm1zw-86&quot;]}}]}}" id="0">
+          <mxCell />
+        </UserObject>
+        <mxCell id="1" parent="0" />
+        <mxCell id="GgOdqDPOtSu3dhszm1zw-65" parent="1" style="text;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=16;" value="\(\color{#FF7F7F} Z_0\)" vertex="1">
+          <mxGeometry height="40" width="40" x="880" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="GgOdqDPOtSu3dhszm1zw-66" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.4449" as="geometry">
+            <Array as="points">
+              <mxPoint x="920" y="280" />
+              <mxPoint x="880" y="280" />
+            </Array>
+            <mxPoint x="920" y="120" as="sourcePoint" />
+            <mxPoint x="880" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="GgOdqDPOtSu3dhszm1zw-67" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="880" y="240" as="sourcePoint" />
+            <mxPoint x="920" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="GgOdqDPOtSu3dhszm1zw-68" parent="1" style="text;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=16;" value="\(\color{#7F7FFF} q_1\)" vertex="1">
+          <mxGeometry height="40" width="40" x="880" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="GgOdqDPOtSu3dhszm1zw-81" parent="1" style="text;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=16;" value="\(\color{#7FFF7F} \varepsilon\)" vertex="1">
+          <mxGeometry height="40" width="40" x="960" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="GgOdqDPOtSu3dhszm1zw-82" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="940" y="200" as="sourcePoint" />
+            <mxPoint x="1020" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="GgOdqDPOtSu3dhszm1zw-83" parent="1" style="text;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=16;" value="\(\color{#FF7F7F} Z_0\)" vertex="1">
+          <mxGeometry height="40" width="40" x="1040" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="GgOdqDPOtSu3dhszm1zw-84" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.4449" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="280" />
+              <mxPoint x="1040" y="280" />
+            </Array>
+            <mxPoint x="1080" y="120" as="sourcePoint" />
+            <mxPoint x="1040" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="GgOdqDPOtSu3dhszm1zw-85" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1040" y="240" as="sourcePoint" />
+            <mxPoint x="1080" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="GgOdqDPOtSu3dhszm1zw-86" parent="1" style="text;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=16;" value="\(\color{#7F7FFF} q_2\)" vertex="1">
+          <mxGeometry height="40" width="40" x="1040" y="280" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
