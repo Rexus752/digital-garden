@@ -93,6 +93,7 @@ L'idea di base è, essenzialmente, creare una pila LIFO%% link %% di [simboli](T
 > Ecco una rappresentazione completa di tutte le transizioni%% (clicca sull'immagine per ingrandire) %%:
 > 
 > ![esempio-di-pda.drawio](esempio-di-pda.drawio.svg)
+^esempio-di-pda
 
 Anche per i [PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) siamo in grado di poterli rappresentare sia [graficamente](Automi%20a%20pila.md#^rappresentazione-grafica-di-un-pda) che in [forma tabellare](Automi%20a%20pila.md#^notazione-tabella-di-transizione-di-un-pda).
 
@@ -139,6 +140,294 @@ Anche per i [PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) siamo in 
 > | ${\color{#7F7FFF} q_1 }$     |                                                                                                                                                                                                         | ${\color{#7F7FFF} q_1 }, {\color{#FF7F7F} \text{A} }\colon \text{pop } {\color{#FF7F7F} \text{A} }$ | ${\color{#7F7FFF} q_2 }, {\color{#FF7F7F} Z_0 }$<br>${\color{#7F7FFF} q_2 }, {\color{#FF7F7F} \text{A} }$ |
 > | $*{\color{#7F7FFF} q_2 }$    |                                                                                                                                                                                                         |                                                                                                     |                                                                                                           |
 ^notazione-tabella-di-transizione-di-un-pda
+
+Dotiamoci ora di uno strumento comodo per specificare completamente la configurazione di un [PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) in un dato momento del processo di riconoscimento di una [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa): la [_descrizione istantanea_](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda).
+
+> [!definizione]+ Definizione: descrizione istantanea di un PDA
+> 
+> Dato un [PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) $\mathcal{P} = \langle Q, \Sigma, \Gamma, \delta, q_0, Z_0, F \rangle$, una **descrizione istantanea di $\mathcal{P}$** in un dato momento è una [tripla](Teoria%20degli%20insiemi.md#^definizione-tupla) $\langle q,w,\alpha \rangle$ dove:
+> - $q \in Q$ è lo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) in cui si trova $\mathcal{P}$ in quel dato momento,
+> - $w \in \Sigma^*$ è la parte rimanente ancora da riconoscere della [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) $u \in \Sigma^*$ in input (e cioè $w$ è una [sottostringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-sottostringa-di-una-stringa) o, meglio ancora, un [suffisso](Teoria%20dei%20linguaggi%20formali.md#^definizione-suffisso-di-una-stringa) di $u$) in quel dato momento e
+> - $\alpha \in \Gamma^*$ è il contenuto della pila in quel dato momento.
+^definizione-descrizione-istantanea-di-un-pda
+
+> [!esempio]- Esempi di descrizioni istantanee
+> 
+> Riprendiamo l'[esempio del PDA](Automi%20a%20pila.md#^esempio-di-pda) con cui abbiamo letto la [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) $\text{aabb}$ e facciamo una [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di ogni transizione:
+> 1. Partiamo dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_0 }$ con la pila vuota contenente solo il [simbolo iniziale](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#FF7F7F} Z_0 }$:
+> 	![esempio-di-pda-1.drawio](esempio-di-pda-1.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento è:
+> 	$$
+> 	\langle q_0, \text{aabb}, Z_0 \rangle 
+> 	$$
+> 2. Per la transizione 1 $\delta({\color{#7F7FFF} q_0},{\color{#7FFF7F} \text{a}}, {\color{#FF7F7F} Z_0 }) = ({\color{#7F7FFF} q_0},{\color{#FF7F7F} \text{A}Z_0 })$, dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_0 }$ avendo in cima alla pila il [simbolo](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#FF7F7F} Z_0 }$ possiamo leggere una ${\color{#7FFF7F} \text{a} }$ e fare un $\text{push } { \color{#FF7F7F} \text{A} }$ rimanendo nello [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_0 }$:
+> 	![esempio-di-pda-2.drawio](esempio-di-pda-2.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento è:
+> 	$$
+> 	\langle q_0, \text{abb}, \text{A}Z_0 \rangle 
+> 	$$
+> 3. Per la transizione 2 $\delta({\color{#7F7FFF} q_0},{\color{#7FFF7F} \text{a}}, {\color{#FF7F7F} \text{A} }) = ({\color{#7F7FFF} q_0},{\color{#FF7F7F} \text{AA} })$, dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_0 }$ avendo in cima alla pila il [simbolo](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#FF7F7F} \text{A} }$ possiamo leggere una ${\color{#7FFF7F} \text{a} }$ e fare un $\text{push } { \color{#FF7F7F} \text{A} }$ rimanendo nello [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_0 }$:
+> 	![esempio-di-pda-3.drawio](esempio-di-pda-3.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento è:
+> 	$$
+> 	\langle q_0, \text{bb}, \text{AA}Z_0 \rangle 
+> 	$$
+> 4. Per la transizione 4 $\delta({\color{#7F7FFF} q_0},{\color{#7FFF7F} \varepsilon}, {\color{#FF7F7F} \text{A} }) = ({\color{#7F7FFF} q_1 }, {\color{#FF7F7F} \text{A} })$, dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_0 }$ avendo in cima alla pila il [simbolo](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#FF7F7F} \text{A} }$ possiamo fare una transizione spontanea tramite la [stringa vuota](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa-vuota) ${\color{#7FFF7F} \varepsilon }$ e passare allo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_1 }$:
+> 	![esempio-di-pda-4.drawio](esempio-di-pda-4.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento è:
+> 	$$
+> 	\langle q_1, \text{bb}, \text{AA}Z_0 \rangle 
+> 	$$
+> 5. Per la transizione 5 $\delta({\color{#7F7FFF} q_1},{\color{#7FFF7F} \text{b}}, {\color{#FF7F7F} \text{A} }) = ({\color{#7F7FFF} q_1 }, {\color{#FF7F7F} \varepsilon })$, dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_1 }$ avendo in cima alla pila il [simbolo](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#FF7F7F} \text{A} }$ possiamo leggere una ${\color{#7FFF7F} \text{b} }$ e fare un $\text{push } { \color{#FF7F7F} \text{A} }$ rimanendo nello [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_1 }$:
+> 	![esempio-di-pda-5.drawio](esempio-di-pda-5.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento è:
+> 	$$
+> 	\langle q_1, \text{b}, \text{A}Z_0 \rangle 
+> 	$$
+> 6. Per la transizione 5 $\delta({\color{#7F7FFF} q_1},{\color{#7FFF7F} \text{b}}, {\color{#FF7F7F} \text{A} }) = ({\color{#7F7FFF} q_1 }, {\color{#FF7F7F} \varepsilon })$, dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_1 }$ avendo in cima alla pila il [simbolo](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#FF7F7F} \text{A} }$ possiamo leggere una ${\color{#7FFF7F} \text{b} }$ e fare un $\text{push } { \color{#FF7F7F} \text{A} }$ rimanendo nello [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_1 }$:
+> 	![esempio-di-pda-6.drawio](esempio-di-pda-6.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento è:
+> 	$$
+> 	\langle q_1, \varepsilon, Z_0 \rangle 
+> 	$$
+> 7. Per la transizione 6 $\delta({\color{#7F7FFF} q_1},{\color{#7FFF7F} \varepsilon}, {\color{#FF7F7F} Z_0 }) = ({\color{#7F7FFF} q_2 }, {\color{#FF7F7F} Z_0 })$, dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_1 }$ avendo in cima alla pila il [simbolo](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#FF7F7F} Z_0 }$ possiamo fare una transizione spontanea tramite la [stringa vuota](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa-vuota) ${\color{#7FFF7F} \varepsilon }$ e passare allo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_2 }$:
+> 	![esempio-di-pda-7.drawio](esempio-di-pda-7.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento è:
+> 	$$
+> 	\langle q_2, \varepsilon, Z_0 \rangle 
+> 	$$
+> 8. Abbiamo consumato tutta la [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) $\text{aabb}$ e siamo arrivati nello [stato finale](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_2 }$, quindi viene riconosciuta:
+> 	![esempio-di-pda-8.drawio](esempio-di-pda-8.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento finale rimane ancora
+> 	$$
+> 	\langle q_2, \varepsilon, Z_0 \rangle 
+> 	$$
+> 	perché non ci sono state nuove transizioni.
+^esempi-di-descrizioni-istantanee
+
+I passaggi da una [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) all'altra (cioè le descrizioni delle [transizioni del PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda)) si esprimono sotto forma di [_mosse_](Automi%20a%20pila.md#^definizione-mossa-di-un-pda).
+
+> [!definizione]+ Definizione: mossa di un PDA
+> 
+> Dato un [PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) $\mathcal{P} = \langle Q, \Sigma, \Gamma, \delta, q_0, Z_0, F \rangle$, la [relazione binaria](Relazioni%20tra%20insiemi.md#^definizione-relazione-n-aria)
+> 
+> $$
+> \vdash_\mathcal{P}\, \in (Q \times \Sigma^* \times \Gamma^*)^2 
+> $$
+> 
+> tra due [descrizioni istantanee](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) $I,J \in Q \times \Sigma^* \times \Gamma^*$ è detta **mossa da $\boldsymbol{I}$ a $\boldsymbol{J}$** ed è definita come segue:
+> 
+> $$
+> \begin{cases}
+> \langle q, aw, X\beta \rangle \vdash_\mathcal{P} \langle p, w, \alpha\beta \rangle & \text{se } (p,\alpha) \in \delta(q,a,X) \\
+> \langle q, w, X\beta \rangle \vdash_\mathcal{P} \langle p, w, \alpha\beta \rangle & \text{se } (p,\alpha) \in \delta(q,\varepsilon,X)
+> \end{cases}
+> $$
+> 
+> Quando dal contesto si può evincere il [PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) $\mathcal{P}$ a cui ci si sta riferendo, si può anche scrivere semplicemente $\vdash$.
+^definizione-mossa-di-un-pda
+
+> [!example] Esempi di mosse di un PDA
+> 
+> Riprendiamo l'[esempio del PDA](Automi%20a%20pila.md#^esempio-di-pda) con cui abbiamo letto la [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) $\text{aabb}$ [scrivendone le descrizioni istantanee](Automi%20a%20pila.md#^esempi-di-descrizioni-istantanee) e scriviamo anche le [mosse](Automi%20a%20pila.md#^definizione-mossa-di-un-pda) tra le varie [descrizioni istantanee](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda):
+> 1. Partiamo dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_0 }$ con la pila vuota contenente solo il [simbolo iniziale](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#FF7F7F} Z_0 }$:
+> 	![esempio-di-pda-1.drawio](esempio-di-pda-1.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento è:
+> 	$$
+> 	\langle q_0, \text{aabb}, Z_0 \rangle 
+> 	$$
+> 2. Per la transizione 1 $\delta({\color{#7F7FFF} q_0},{\color{#7FFF7F} \text{a}}, {\color{#FF7F7F} Z_0 }) = ({\color{#7F7FFF} q_0},{\color{#FF7F7F} \text{A}Z_0 })$, dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_0 }$ avendo in cima alla pila il [simbolo](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#FF7F7F} Z_0 }$ possiamo leggere una ${\color{#7FFF7F} \text{a} }$ e fare un $\text{push } { \color{#FF7F7F} \text{A} }$ rimanendo nello [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_0 }$:
+> 	![esempio-di-pda-2.drawio](esempio-di-pda-2.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento è:
+> 	$$
+> 	\langle q_0, \text{abb}, \text{A}Z_0 \rangle 
+> 	$$
+> 	La [mossa](Automi%20a%20pila.md#^definizione-mossa-di-un-pda) effettuata in questa [transizione](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) è:
+> 	$$
+> 	\langle q_0, \text{aabb}, Z_0 \rangle \vdash_\mathcal{P} \langle q_0, \text{abb}, \text{A}Z_0 \rangle 
+> 	$$
+> 3. Per la transizione 2 $\delta({\color{#7F7FFF} q_0},{\color{#7FFF7F} \text{a}}, {\color{#FF7F7F} \text{A} }) = ({\color{#7F7FFF} q_0},{\color{#FF7F7F} \text{AA} })$, dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_0 }$ avendo in cima alla pila il [simbolo](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#FF7F7F} \text{A} }$ possiamo leggere una ${\color{#7FFF7F} \text{a} }$ e fare un $\text{push } { \color{#FF7F7F} \text{A} }$ rimanendo nello [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_0 }$:
+> 	![esempio-di-pda-3.drawio](esempio-di-pda-3.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento è:
+> 	$$
+> 	\langle q_0, \text{bb}, \text{AA}Z_0 \rangle 
+> 	$$
+> 	La [mossa](Automi%20a%20pila.md#^definizione-mossa-di-un-pda) effettuata in questa [transizione](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) è:
+> 	$$
+> 	\langle q_0, \text{abb}, \text{A}Z_0 \rangle \vdash_\mathcal{P} \langle q_0, \text{bb}, \text{AA}Z_0 \rangle 
+> 	$$
+> 4. Per la transizione 4 $\delta({\color{#7F7FFF} q_0},{\color{#7FFF7F} \varepsilon}, {\color{#FF7F7F} \text{A} }) = ({\color{#7F7FFF} q_1 }, {\color{#FF7F7F} \text{A} })$, dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_0 }$ avendo in cima alla pila il [simbolo](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#FF7F7F} \text{A} }$ possiamo fare una transizione spontanea tramite la [stringa vuota](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa-vuota) ${\color{#7FFF7F} \varepsilon }$ e passare allo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_1 }$:
+> 	![esempio-di-pda-4.drawio](esempio-di-pda-4.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento è:
+> 	$$
+> 	\langle q_1, \text{bb}, \text{AA}Z_0 \rangle 
+> 	$$
+> 	La [mossa](Automi%20a%20pila.md#^definizione-mossa-di-un-pda) effettuata in questa [transizione](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) è:
+> 	$$
+> 	\langle q_0, \text{bb}, \text{AA}Z_0 \rangle \vdash_\mathcal{P} \langle q_1, \text{bb}, \text{AA}Z_0 \rangle 
+> 	$$
+> 5. Per la transizione 5 $\delta({\color{#7F7FFF} q_1},{\color{#7FFF7F} \text{b}}, {\color{#FF7F7F} \text{A} }) = ({\color{#7F7FFF} q_1 }, {\color{#FF7F7F} \varepsilon })$, dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_1 }$ avendo in cima alla pila il [simbolo](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#FF7F7F} \text{A} }$ possiamo leggere una ${\color{#7FFF7F} \text{b} }$ e fare un $\text{push } { \color{#FF7F7F} \text{A} }$ rimanendo nello [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_1 }$:
+> 	![esempio-di-pda-5.drawio](esempio-di-pda-5.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento è:
+> 	$$
+> 	\langle q_1, \text{b}, \text{A}Z_0 \rangle 
+> 	$$
+> 	La [mossa](Automi%20a%20pila.md#^definizione-mossa-di-un-pda) effettuata in questa [transizione](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) è:
+> 	$$
+> 	\langle q_1, \text{bb}, \text{AA}Z_0 \rangle \vdash_\mathcal{P}  \langle q_1, \text{b}, \text{A}Z_0 \rangle 
+> 	$$
+> 6. Per la transizione 5 $\delta({\color{#7F7FFF} q_1},{\color{#7FFF7F} \text{b}}, {\color{#FF7F7F} \text{A} }) = ({\color{#7F7FFF} q_1 }, {\color{#FF7F7F} \varepsilon })$, dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_1 }$ avendo in cima alla pila il [simbolo](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#FF7F7F} \text{A} }$ possiamo leggere una ${\color{#7FFF7F} \text{b} }$ e fare un $\text{push } { \color{#FF7F7F} \text{A} }$ rimanendo nello [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_1 }$:
+> 	![esempio-di-pda-6.drawio](esempio-di-pda-6.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento è:
+> 	$$
+> 	\langle q_1, \varepsilon, Z_0 \rangle 
+> 	$$
+> 	La [mossa](Automi%20a%20pila.md#^definizione-mossa-di-un-pda) effettuata in questa [transizione](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) è:
+> 	$$
+> 	 \langle q_1, \text{b}, \text{A}Z_0 \rangle \vdash_\mathcal{P} \langle q_1, \varepsilon, Z_0 \rangle 
+> 	$$
+> 7. Per la transizione 6 $\delta({\color{#7F7FFF} q_1},{\color{#7FFF7F} \varepsilon}, {\color{#FF7F7F} Z_0 }) = ({\color{#7F7FFF} q_2 }, {\color{#FF7F7F} Z_0 })$, dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_1 }$ avendo in cima alla pila il [simbolo](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#FF7F7F} Z_0 }$ possiamo fare una transizione spontanea tramite la [stringa vuota](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa-vuota) ${\color{#7FFF7F} \varepsilon }$ e passare allo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_2 }$:
+> 	![esempio-di-pda-7.drawio](esempio-di-pda-7.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento è:
+> 	$$
+> 	\langle q_2, \varepsilon, Z_0 \rangle 
+> 	$$
+> 	La [mossa](Automi%20a%20pila.md#^definizione-mossa-di-un-pda) effettuata in questa [transizione](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) è:
+> 	$$
+> 	\langle q_1, \varepsilon, Z_0 \rangle \vdash_\mathcal{P} \langle q_2, \varepsilon, Z_0 \rangle 
+> 	$$
+> 8. Abbiamo consumato tutta la [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) $\text{aabb}$ e siamo arrivati nello [stato finale](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) ${\color{#7F7FFF} q_2 }$, quindi viene riconosciuta:
+> 	![esempio-di-pda-8.drawio](esempio-di-pda-8.drawio.svg)
+> 	La [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) di questo momento finale rimane ancora
+> 	$$
+> 	\langle q_2, \varepsilon, Z_0 \rangle 
+> 	$$
+> 	perché non ci sono state nuove transizioni.
+> 
+> La sequenza completa delle [mosse](Automi%20a%20pila.md#^definizione-mossa-di-un-pda) effettuate dal [PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) è quindi:
+> 
+> $$
+> \begin{aligned}
+> &\langle q_0,\text{aabb},Z_0\rangle\\
+> &\vdash_{\mathcal P}
+> \langle q_0,\text{abb},\text{A}Z_0\rangle\\
+> &\vdash_{\mathcal P}
+> \langle q_0,\text{bb},\text{AA}Z_0\rangle\\
+> &\vdash_{\mathcal P}
+> \langle q_1,\text{bb},\text{AA}Z_0\rangle\\
+> &\vdash_{\mathcal P}
+> \langle q_1,\text{b},\text{A}Z_0\rangle\\
+> &\vdash_{\mathcal P}
+> \langle q_1,\varepsilon,Z_0\rangle\\
+> &\vdash_{\mathcal P}
+> \langle q_2,\varepsilon,Z_0\rangle
+> \end{aligned}
+> $$
+> 
+> La lista completa di [mosse](Automi%20a%20pila.md#^definizione-mossa-di-un-pda) che si possono effettuare partendo dalla [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) $\langle q_0, \text{aabb}, Z_0 \rangle$ è
+> 
+> $$
+> \begin{array}{ccccc}
+> {\color{#FF7F7F} \langle q_0, aabb, Z_0 \rangle }
+> & \vdash &
+> \langle q_1, aabb, Z_0 \rangle
+> & \vdash &
+> \langle q_2, aabb, Z_0 \rangle
+> \\
+> {\color{#FF7F7F} \top }
+> \\
+> {\color{#FF7F7F} \langle q_0, abb, aZ_0 \rangle }
+> & \vdash &
+> \langle q_1, abb, aZ_0 \rangle
+> \\
+> {\color{#FF7F7F} \top }
+> \\
+> {\color{#FF7F7F} \langle q_0, bb, aaZ_0 \rangle }
+> & {\color{#FF7F7F} \vdash } &
+> {\color{#FF7F7F} \langle q_1, bb, aaZ_0 \rangle }
+> \\
+> && {\color{#FF7F7F} \top }
+> \\
+> && {\color{#FF7F7F} \langle q_1, b, aZ_0 \rangle }
+> \\
+> && {\color{#FF7F7F} \top }
+> \\
+> && {\color{#FF7F7F} \langle q_1, \varepsilon, Z_0 \rangle }
+> & {\color{#FF7F7F} \vdash } &
+> {\color{#FF7F7F} \langle q_2, \varepsilon, Z_0 \rangle }
+> \end{array}
+> $$
+> 
+> dove:
+> - le mosse verticali $\top$ corrispondono alla lettura di un [simbolo](Teoria%20dei%20linguaggi%20formali.md#^definizione-simbolo) dalla [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) di input,
+> - le mosse orizzontali $\vdash$ corrispondono a [transizioni spontanee](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) (cioè letture di una [stringa vuota](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa-vuota) $\varepsilon$) e
+> - in <font color="#FF7F7F">rosso</font> è segnata la sequenza di [mosse](Automi%20a%20pila.md#^definizione-mossa-di-un-pda) che abbiamo effettuato noi e che ci porta a una consumazione completa della [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) di input $\text{aabb}$.
+
+> [!definizione]+ Definizione: chiusura riflessiva e transitiva di una mossa di un PDA
+> 
+> Dato un [PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) $\mathcal{P} = \langle Q, \Sigma, \Gamma, \delta, q_0, Z_0, F \rangle$, la [relazione binaria](Relazioni%20tra%20insiemi.md#^definizione-relazione-n-aria)
+> 
+> $$
+> \vdash^*_\mathcal{P}\, \in (Q \times \Sigma^* \times \Gamma^*)^2 
+> $$
+> 
+> è la **chiusura riflessiva%% link %% e transitiva%% Link %% della [mossa](Automi%20a%20pila.md#^definizione-mossa-di-un-pda) $\boldsymbol{\vdash_\mathcal{P}}$** tra due [descrizioni istantanee](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) ed è definita come segue:
+> 
+> $$
+> \begin{cases}
+> I \vdash_\mathcal{P}^* I \\
+> I \vdash_\mathcal{P}^* K \land K \vdash_\mathcal{P}^* J \implies I \vdash_\mathcal{P}^* J \\
+> \end{cases}
+> $$
+> 
+> date tre [descrizioni istantanee](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) $I,J,K \in Q \times \Sigma^* \times \Gamma^*$.
+> 
+> Quando dal contesto si può evincere il [PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) $\mathcal{P}$ a cui ci si sta riferendo, si può anche scrivere semplicemente $\vdash^*$.
+^definizione-chiusura-riflessiva-e-transitiva-di-una-mossa-di-un-pda
+
+In un [PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) $\mathcal{P} = \langle Q, \Sigma, \Gamma, \delta, q_0, Z_0, F \rangle$ possiamo riconoscere le [stringhe](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) (ovviamente dopo averle consumate completamente, cioè dopo aver letto tutti i loro [simboli](Teoria%20dei%20linguaggi%20formali.md#^definizione-simbolo)) in due modi:
+1. controllando lo [stato finale](Automi%20a%20pila.md#^definizione-automa-a-pila-pda), cioè se lo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) in cui si trova il [PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) $\mathcal{P}$ alla fine della lettura della [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) è uno [stato finale](Automi%20a%20pila.md#^definizione-automa-a-pila-pda), a prescindere dal contenuto della sua [pila in quel momento](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) o
+2. controllando la [pila](Automi%20a%20pila.md#^definizione-automa-a-pila-pda), cioè se la [pila](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) del [PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) $\mathcal{P}$ alla fine della lettura della [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) è vuota, a prescindere dallo [stato](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) in cui si trova in quel momento.
+
+|                                   | **Stato**                                                                                     | **Contenuto della pila**                           |
+| --------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| **Riconoscendo per stato finale** | Deve essere uno [stato finale](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) $q \in F$ | Ininfluente                                        |
+| **Riconoscendo per pila vuota**   | Ininfluente                                                                                   | Deve essere vuota (cioè deve essere $\varepsilon$) |
+
+> [!definizione]+ Definizione: linguaggio riconosciuto da un PDA per stato finale
+> 
+> Dato un [PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) $\mathcal{P} = \langle Q, \Sigma, \Gamma, \delta, q_0, Z_0, F \rangle$, il **linguaggio riconosciuto** (o **accettato**) **per stato finale** $L(\mathcal{P})$ da $\cal P$ è il [linguaggio formale](Teoria%20dei%20linguaggi%20formali.md#^definizione-linguaggio-formale) dato dalla [chiusura di Kleene](Teoria%20dei%20linguaggi%20formali.md#^definizione-chiusura-di-kleene-su-un-alfabeto) $\Sigma^*$ in cui, per ogni [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) $w \in \Sigma^*$, esiste una [chiusura riflessiva e transitiva di mosse](Automi%20a%20pila.md#^definizione-chiusura-riflessiva-e-transitiva-di-una-mossa-di-un-pda) $\vdash_\mathcal{P}^*$ che dalla [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) $\langle q_0,w,Z_0 \rangle$ permette di ottenere la [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) $\langle q,\varepsilon,\alpha \rangle$ con $q \in F$ [stato finale](Teoria%20degli%20automi.md#^definizione-automa-a-stati-finiti-deterministico-dfa):
+> 
+> $$
+> L(\mathcal{P}) = \{ w \in \Sigma^* \mid \langle q_0,w,Z_0 \rangle \vdash_\mathcal{P}^* \langle q,\varepsilon,\alpha \rangle \land q \in F \}
+> $$
+^definizione-linguaggio-riconosciuto-da-un-pda-per-stato-finale
+
+> [!definizione]+ Definizione: linguaggio riconosciuto da un PDA per pila vuota
+> 
+> Dato un [PDA](Automi%20a%20pila.md#^definizione-automa-a-pila-pda) $\mathcal{P} = \langle Q, \Sigma, \Gamma, \delta, q_0, Z_0, F \rangle$, il **linguaggio riconosciuto** (o **accettato**) **per pila vuota** $L(\mathcal{P})$ da $\cal P$ è il [linguaggio formale](Teoria%20dei%20linguaggi%20formali.md#^definizione-linguaggio-formale) dato dalla [chiusura di Kleene](Teoria%20dei%20linguaggi%20formali.md#^definizione-chiusura-di-kleene-su-un-alfabeto) $\Sigma^*$ in cui, per ogni [stringa](Teoria%20dei%20linguaggi%20formali.md#^definizione-stringa) $w \in \Sigma^*$, esiste una [chiusura riflessiva e transitiva di mosse](Automi%20a%20pila.md#^definizione-chiusura-riflessiva-e-transitiva-di-una-mossa-di-un-pda) $\vdash_\mathcal{P}^*$ che dalla [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) $\langle q_0,w,Z_0 \rangle$ permette di ottenere la [descrizione istantanea](Automi%20a%20pila.md#^definizione-descrizione-istantanea-di-un-pda) $\langle q,\varepsilon,\varepsilon \rangle$:
+> 
+> $$
+> L(\mathcal{P}) = \{ w \in \Sigma^* \mid \langle q_0,w,Z_0 \rangle \vdash_\mathcal{P}^* \langle q,\varepsilon,\varepsilon \rangle \}
+> $$
+^definizione-linguaggio-riconosciuto-da-un-pda-per-stato-finale
+
+%% 
+esempio: riconoscitore di stringhe $ww^R$ slide 12 di 3.4
+%%
+
+%%
+Esercizio 1: definire PDA per riconoscere i seguenti linguaggi, usare l'accettazione per stato finale o per pila vuota, a seconda di cosa è più conveniente:
+1. $\{ \text{a}^n\text{b}^{2n} \mid n \ge 0 \}$
+2. $\{ \text{a}^{2n}\text{b}^n \mid n \ge 0 \}$
+3. $\{ \text{a}^m\text{b}^n \mid 0 \le m \le n \}$
+4. $\{ \text{a}^m\text{b}^n \mid 0 \le n \le m \}$
+5. $\{ w2w^R \mid w \in \{ 0,1 \}^* \}$
+%%
+
+%%
+Esercizio 2: determinare tutte le mosse possibili dell'automa riconoscitore di stringhe $ww^R$ a partire dalla descrizione istantanea $\langle q_0, 0110, Z_0 \rangle$, usando uno schema analogo a quello dell'esempio con tutte le mosse possibili. 
+%%
 
 ---
 
